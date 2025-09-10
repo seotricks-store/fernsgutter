@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fern's Gutter & Handyman Services LLC — Venice, FL</title>
+  <meta name="description" content="Professional seamless gutter, soffit, and fascia repair & installation in Venice, Florida. Handyman services available. No job too small." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;          /* deep slate/blue background */
+      --panel:#0f172a;       /* card bg */
+      --text:#e6ebf5;        /* primary text */
+      --muted:#9fb0c0;       /* secondary text */
+      --brand:#14b8a6;       /* teal accent (no yellow per preference) */
+      --brand-700:#0f766e;
+      --ring: rgba(20,184,166,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0a0f1a 0%, #0b1220 40%, #0b1220 100%);color:var(--text);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand);color:#042320;border:0;border-radius:999px;padding:.85rem 1.15rem;font-weight:700;letter-spacing:.2px;box-shadow:var(--shadow);transition:.2s transform,.2s box-shadow,.2s background-color}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px rgba(20,184,166,.35)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.25);color:var(--brand);padding:.4rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.72);backdrop-filter: blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:800;letter-spacing:.3px}
+    .brand-logo{width:38px;height:38px;border-radius:10px;background:radial-gradient(120% 120% at 0% 0%, #22d3ee 0%, #14b8a6 55%, #0ea5e9 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18), 0 6px 20px rgba(20,184,166,.35)}
+    nav a{padding:12px 10px;color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--text)}
+    .menu-toggle{display:none}
+
+    /* Hero */
+    .hero{position:relative;padding:72px 0 64px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .hero .panel{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .headline{font-size: clamp(32px, 4.6vw, 54px);line-height:1.05;margin:6px 0 14px;font-weight:900}
+    .lead{color:var(--muted);font-size: clamp(16px, 1.8vw, 18px)}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .hero .meta{display:flex;gap:18px;margin-top:18px;color:var(--muted);font-size:.95rem}
+    .hero .meta span{display:flex;align-items:center;gap:.5rem}
+
+    /* Cards grid */
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:22px}
+    .card h3{margin:0 0 8px;font-size:1.1rem}
+    .card p{margin:0;color:var(--muted)}
+
+    /* Quote */
+    blockquote{margin:0;padding:22px;border-left:4px solid var(--brand);background:rgba(255,255,255,.03);border-radius:12px}
+    blockquote p{margin:0;font-style:italic}
+
+    /* List w/ ticks */
+    .list{display:grid;gap:10px}
+    .tick{display:flex;gap:.7rem}
+    .tick .icon{flex:0 0 22px;height:22px;border-radius:6px;background:rgba(20,184,166,.16);display:grid;place-items:center}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+
+    /* Split */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr .9fr;gap:24px}
+    form{display:grid;gap:12px}
+    input,textarea{background:#0b1424;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 14px;color:var(--text);font:inherit;outline:none}
+    input:focus, textarea:focus{box-shadow:0 0 0 4px var(--ring);border-color:var(--brand)}
+    textarea{min-height:120px}
+
+    /* Footer */
+    footer{margin-top:46px;border-top:1px solid rgba(255,255,255,.1);padding:28px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-grid{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      nav{display:none}
+      .menu-toggle{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.12);background:transparent;border-radius:999px;padding:.5rem 1rem;color:var(--text)}
+      .mobile-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0a1220;border-bottom:1px solid rgba(255,255,255,.09)}
+      .mobile-nav a{display:block;padding:14px 20px;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+      .mobile-nav a:hover{color:var(--text)}
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:1.05rem">Fern's Gutter & Handyman</div>
+          <div style="color:var(--muted);font-size:.85rem">Venice, Florida</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile"></div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Licensed • Insured • 17+ Years Experience</span>
+        <h1 class="headline">Seamless Gutters, Soffit & Fascia — Done Right.</h1>
+        <p class="lead">Trusted by homeowners across Venice, FL for clean, lasting installs and repairs. We also handle punch‑list handyman items so your home looks sharp and stays protected.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="tel:+16196576456" aria-label="Call Fern">📞 Call for a free estimate</a>
+          <a class="btn secondary" href="#services">View services</a>
+        </div>
+        <div class="meta">
+          <span>📍 Venice & Gulf Coast</span>
+          <span>🕘 Mon–Sat 8:00a–6:00p</span>
+          <span>🛡️ Licensed & Insured</span>
+        </div>
+      </div>
+      <div class="panel" role="img" aria-label="Aluminum seamless gutters being installed" style="background:
+        radial-gradient(120% 120% at 10% 0%, rgba(20,184,166,.35), transparent 60%),
+        url('https://lh3.googleusercontent.com/p/AF1QipNTCY4of5bEd1kBQN7ExDqIDJ3EhH1hWjU9maqe=s1360-w1360-h1020') center/cover no-repeat;
+        min-height: 320px;border-radius: 20px">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container">
+    <div class="grid cols-3" style="margin-bottom:24px">
+      <div class="card">
+        <h3>Seamless Gutter Install</h3>
+        <p>5" & 6" K‑style aluminum, custom color matching, downspout placement, guards, splash control.</p>
+      </div>
+      <div class="card">
+        <h3>Soffit & Fascia</h3>
+        <p>Repair or full replacement. Venting, drip‑edge integration, rot remediation, storm damage.</p>
+      </div>
+      <div class="card">
+        <h3>Repairs & Cleaning</h3>
+        <p>Leak fixes, re‑pitches, hanger upgrades, clog removal, seasonal cleanouts, storm prep.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <h3 style="margin-top:0">Handyman Services</h3>
+        <div class="list">
+          <div class="tick"><span class="icon">✔</span><div>Exterior trim & siding touch‑ups</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Minor carpentry & caulking</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Door, screen & hardware fixes</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Pressure washing & small paint jobs</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What You Can Expect</h3>
+        <div class="list">
+          <div class="tick"><span class="icon">✔</span><div>Up‑front, itemized estimates</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Clean job sites & timely communication</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Quality materials that stand up to Florida weather</div></div>
+          <div class="tick"><span class="icon">✔</span><div>Workmanship warranty</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Gallery -->
+  <section id="work" class="container" style="margin-top:36px">
+    <h2 style="margin:0 0 10px">Recent Work</h2>
+    <p class="lead" style="margin:0 0 18px">Before & afters, clean lines, and leak‑free corners. (Swap in your photos.)</p>
+    <div class="gallery">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipM8d3u762DF0e5FePW3BzF2j-il10lRdLOs7VZ0=s1360-w1360-h1020" alt="Fresh fascia install"/>
+      <img src="https://lh3.googleusercontent.com/p/AF1QipPOYEhdvJInATegiFpDZ1j3NxJb_hQR81iRPiN8=s1360-w1360-h1020" alt="Seamless aluminum gutters"/>
+      <img src="https://lh3.googleusercontent.com/p/AF1QipOXdO0kNDu8Um0EhYcoKCzD70b9Sm9E9gHXa5wD=s1360-w1360-h1020" alt="Corner miter detail"/>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container" style="margin-top:40px">
+    <div class="card">
+      <h2 style="margin-top:0">About Fern</h2>
+      <blockquote>
+        <p>"Hello! I have 17 years expirence in my field. I specialize in Seamless Gutter, Soffit, and Fascia Repair & Installation. I also am able to do any Handyman work that you made need done. No job is too small. Please give me a call if you have any questions."</p>
+      </blockquote>
+      <p style="margin-top:14px;color:var(--muted)">Proudly serving Venice and nearby Gulf Coast communities. We combine old‑school craftsmanship with modern materials to deliver clean, durable results at a fair price.</p>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs" class="container" style="margin-top:40px">
+    <h2 style="margin:0 0 10px">FAQs</h2>
+    <div class="grid">
+      <div class="card"><h3>Do you offer free estimates?</h3><p>Yes—most jobs can be priced the same week. Send photos and a brief description for quicker quotes.</p></div>
+      <div class="card"><h3>What sizes and materials are available?</h3><p>5" & 6" K‑style aluminum are standard; colors can be matched to trim. Guards and downspout options available.</p></div>
+      <div class="card"><h3>Are you insured?</h3><p>Yes. We carry liability coverage and stand behind our work with a workmanship warranty.</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container" style="margin-top:40px">
+    <div class="contact">
+      <div class="card">
+        <h3 style="margin-top:0">Contact</h3>
+        <p class="lead" style="margin:0 0 12px">Call, text, or email—no job too small.</p>
+        <p>📞 <a href="tel:+16196576456">(619) 657-6456</a></p>
+        <p>✉️ <a href="mailto:FernsGutter@gmail.com">FernsGutter@gmail.com</a></p>
+        <p>📍 Venice, FL</p>
+        <p>🕘 Mon–Sat 8:00am–6:00pm</p>
+        <div style="height:240px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);margin-top:10px">
+          <iframe title="Map of Venice, FL" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Venice,+FL&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <small>© <span id="year"></span> Fern's Gutter & Handyman Services LLC. All rights reserved.</small>
+      <small><a href="https://nextdoor.com/pages/ferns-gutter-cleaning-services-venice-fl/" target="_blank" rel="noopener">Nextdoor profile</a></small>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav injection
+    const toggle = document.querySelector('.menu-toggle');
+    const mobile = document.getElementById('mobile-nav');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const open = mobile.style.display === 'block';
+        mobile.style.display = open ? 'none' : 'block';
+        mobile.innerHTML = `
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#contact">Contact</a>
+        `;
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+    }
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if (id && id.length > 1){
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+          mobile.style.display='none';
+        }
+      })
+    })
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
